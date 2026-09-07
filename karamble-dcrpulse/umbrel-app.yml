@@ -3,7 +3,7 @@ id: karamble-dcrpulse
 name: Decred Pulse
 tagline: Full Decred node and wallet with Lightning, DCRDEX, Bison Relay, and a block explorer
 category: crypto
-version: "2.0.0-rc8"
+version: "2.0.0-rc9"
 port: 8735
 icon: https://raw.githubusercontent.com/karamble/karambles-umbrel/master/karamble-dcrpulse/images/dcrpulse.svg
 description: |-
@@ -27,6 +27,14 @@ description: |-
 
   Perfect for running, using, and monitoring a complete Decred node and wallet.
 
+  AI agent access (optional, off by default):
+
+  Decred Pulse can serve two agent interfaces beside the app tile - an MCP server for the node and wallet on port 8750, and the Bison Relay MCP bridge on port 8751. Both are switched off and nothing listens on either port until you turn them on.
+
+  To enable one: set a dashboard app password in Settings, switch the interface on, read the warning it shows, and create a token. Agents authenticate with that bearer token in a plain HTTP header, so keep these ports on a network you trust or reach them over a VPN.
+
+  An agent app running on this same Umbrel does not need those ports at all - it can reach dcrpulse_dashboard_1:8090 and dcrpulse_brclientd_1:8891 directly.
+
   Features:
 
   - Full Decred node and wallet (multi-wallet)
@@ -47,6 +55,9 @@ gallery:
   - https://raw.githubusercontent.com/karamble/karambles-umbrel/master/karamble-dcrpulse/images/screenshot_2.jpg
   - https://raw.githubusercontent.com/karamble/karambles-umbrel/master/karamble-dcrpulse/images/screenshot_3.jpg
 dependencies: []
+backupIgnore:
+  - data/dcrd/data
+  - data/dcrd/logs
 releaseNotes: |-
   v2.0.0 upgrades Decred Pulse from a watch-only node and block explorer to the full Decred stack.
 
@@ -55,6 +66,8 @@ releaseNotes: |-
   New in this release: full wallet with multi-wallet management, staking, the privacy mixer, Lightning, DCRDEX, Bison Relay, and an optional Tor proxy that routes the whole stack through Tor. These features are idle until you set each one up, so your node and wallet keep working exactly as before until then.
 
   After updating, the wallet starts locked - unlock it in the dashboard to resume balances and transactions. Resource use increases with the new services.
+
+  This release also adds two optional AI agent interfaces on ports 8750 and 8751. Both are off, and nothing listens on either port, until you switch them on in the dashboard.
 path: ""
 defaultUsername: ""
 defaultPassword: ""
