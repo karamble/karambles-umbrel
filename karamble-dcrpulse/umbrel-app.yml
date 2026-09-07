@@ -7,44 +7,35 @@ version: "2.0.0-rc9"
 port: 8735
 icon: https://raw.githubusercontent.com/karamble/karambles-umbrel/master/karamble-dcrpulse/images/dcrpulse.svg
 description: |-
-  Decred Pulse is a comprehensive self-hosted dashboard for the full Decred stack.
+  Decred Pulse is your whole Decred node, in one place.
 
-  It includes:
+  Run the chain, hold the coins, stake them, trade them, and talk to people, all from one dashboard on hardware you own. No custodians. No accounts. Your keys, your node.
 
-  - Full dcrd blockchain node with transaction indexing
+  The node syncs the full chain with transaction indexing. The wallet is a real wallet: multiple wallets, accounts, and a privacy mixer that shuffles your coins in with everyone else's. Buy tickets and stake through a VSP in a few clicks, or let the autobuyer handle it. Open Lightning channels and pay invoices. Trade peer to peer on DCRDEX without handing custody to anyone. Message, post and tip over Bison Relay. And watch blocks, mempool and the treasury in an explorer that is genuinely nice to read.
 
-  - dcrwallet with full wallet support and multi-wallet management
-
-  - Staking (ticket purchase, VSP) and the privacy mixer
-
-  - Lightning Network (dcrlnd): channels and payments
-
-  - DCRDEX: decentralized exchange trading and market making
-
-  - Bison Relay: encrypted messaging, posts, and tipping
-
-  - Block explorer with mempool and treasury monitoring
-
-  Perfect for running, using, and monitoring a complete Decred node and wallet.
-
-  AI agent access (optional, off by default):
-
-  Decred Pulse can serve two agent interfaces beside the app tile - an MCP server for the node and wallet on port 8750, and the Bison Relay MCP bridge on port 8751. Both are switched off and nothing listens on either port until you turn them on.
-
-  To enable one: set a dashboard app password in Settings, switch the interface on, read the warning it shows, and create a token. Agents authenticate with that bearer token in a plain HTTP header, so keep these ports on a network you trust or reach them over a VPN.
-
-  An agent app running on this same Umbrel does not need those ports at all - it can reach dcrpulse_dashboard_1:8090 and dcrpulse_brclientd_1:8891 directly.
+  Everything beyond the node is optional. Start as a node and an explorer, and switch the rest on when you want it.
 
   Features:
 
-  - Full Decred node and wallet (multi-wallet)
+  - Full dcrd node with transaction indexing
 
-  - Lightning, DCRDEX, and Bison Relay
+  - Multi-wallet dcrwallet with accounts, xpub import and watch-only
 
-  - Staking and privacy mixer
+  - Staking with VSP support and an automatic ticket buyer
 
-  - Modern block explorer with mempool monitoring
+  - CoinShuffle++ privacy mixer
 
+  - Lightning Network through dcrlnd
+
+  - DCRDEX for non-custodial trading and market making
+
+  - Bison Relay for encrypted messaging, posts and tipping
+
+  - Block explorer with mempool and treasury monitoring
+
+  - Optional Tor routing for the whole stack
+
+  - Optional MCP interfaces for AI agents, off by default
 developer: Decred
 website: https://decred.org
 submitter: karamble
@@ -67,7 +58,7 @@ releaseNotes: |-
 
   After updating, the wallet starts locked - unlock it in the dashboard to resume balances and transactions. Resource use increases with the new services.
 
-  This release also adds two optional AI agent interfaces on ports 8750 and 8751. Both are off, and nothing listens on either port, until you switch them on in the dashboard.
+  It also brings optional MCP interfaces for AI agents, off by default.
 path: ""
 defaultUsername: ""
 defaultPassword: ""
